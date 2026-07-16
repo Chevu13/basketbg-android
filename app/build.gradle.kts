@@ -4,20 +4,33 @@ plugins {
 }
 
 android {
-    namespace = "rs.basketbg.app"
-    compileSdk = 34
+    namespace = "rs.crosscourt.app"
+    compileSdk = 35
 
     defaultConfig {
-        applicationId = "rs.basketbg.app"
+        applicationId = "rs.crosscourt.app"
         minSdk = 26
-        targetSdk = 34
+        targetSdk = 35
         versionCode = 1
         versionName = "1.0"
+    }
+
+    signingConfigs {
+        create("release") {
+            val keystorePath = System.getenv("KEYSTORE_PATH")
+            if (keystorePath != null) {
+                storeFile = file(keystorePath)
+                storePassword = System.getenv("KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("KEY_ALIAS")
+                keyPassword = System.getenv("KEY_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("release")
         }
     }
     compileOptions {

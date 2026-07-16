@@ -8,6 +8,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -24,8 +26,19 @@ jobs:
       - name: Build debug APK
         run: gradle assembleDebug --no-daemon
 
-      - name: Upload APK
+      - name: Upload APK (build artifact)
         uses: actions/upload-artifact@v4
         with:
-          name: BasketBG-APK
+          name: CrossCourt-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publish permanent download link (GitHub Release)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-build
+          name: "CrossCourt — poslednja verzija"
+          body: "Automatski build sa main grane. Uvek najnovija verzija na ovom stalnom linku."
+          files: app/build/outputs/apk/debug/app-debug.apk
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
