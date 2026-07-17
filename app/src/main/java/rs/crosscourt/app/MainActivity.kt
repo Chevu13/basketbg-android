@@ -17,6 +17,7 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.view.WindowCompat
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 
 class MainActivity : AppCompatActivity() {
@@ -58,6 +59,12 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+
+        // Android 15 (API 35) primorava "edge-to-edge" prikaz po defaultu, što znači
+        // da sadržaj inače crta ISPOD statusne trake/kamere i donje navigacione trake.
+        // Vraćamo klasično ponašanje (kao mobilni browser) — sistem sam rezerviše
+        // prostor za te trake, bez ikakvog ručnog računanja padding-a.
+        WindowCompat.setDecorFitsSystemWindows(window, true)
 
         swipeRefresh = findViewById(R.id.swipeRefresh)
         webView = findViewById(R.id.webView)
