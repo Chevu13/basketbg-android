@@ -26,6 +26,9 @@ jobs:
       - name: Build debug APK
         run: gradle assembleDebug --no-daemon
 
+      - name: Rename APK for release
+        run: cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/CrossCourt.apk
+
       - name: Upload APK (build artifact)
         uses: actions/upload-artifact@v4
         with:
@@ -38,7 +41,7 @@ jobs:
           tag_name: latest-build
           name: "CrossCourt — poslednja verzija"
           body: "Automatski build sa main grane. Uvek najnovija verzija na ovom stalnom linku."
-          files: app/build/outputs/apk/debug/app-debug.apk
+          files: app/build/outputs/apk/debug/CrossCourt.apk
           make_latest: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
