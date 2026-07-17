@@ -24,12 +24,12 @@ class MainActivity : AppCompatActivity() {
     companion object {
         /**
          * PROMENI OVO ako ti je production URL drugačiji.
-         * Mora biti glavni (production) Vercel domen, bez hash-a u imenu.
+         * Mora biti glavni (production) domen, bez hash-a u imenu.
          */
-        const val BASE_URL = "https://crosscourt.vercel.app"
+        const val BASE_URL = "https://crosscourt.rs"
 
         /** Domeni koji se otvaraju UNUTAR aplikacije. Sve ostalo ide u spoljni browser/app. */
-        val INTERNAL_HOSTS = listOf("crosscourt.vercel.app", "vercel.app")
+        val INTERNAL_HOSTS = listOf("crosscourt.rs", "www.crosscourt.rs")
     }
 
     private lateinit var webView: WebView

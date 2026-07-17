@@ -2,18 +2,14 @@ name: Build APK
 
 on:
   push:
-    branches:
-      - main
-      - master
-  workflow_dispatch:
+    branches: [ main, master ]
+  workflow_dispatch: {}   # ručno pokretanje iz Actions taba
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     permissions:
       contents: write
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -26,34 +22,23 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: "8.6"
 
       - name: Build debug APK
         run: gradle assembleDebug --no-daemon
-      - name: Upload APK as build artifact
+
+      - name: Upload APK (build artifact)
         uses: actions/upload-artifact@v4
         with:
           name: CrossCourt-APK
           path: app/build/outputs/apk/debug/app-debug.apk
 
-      - name: Prepare APK for download
-        run: cp app/build/outputs/apk/debug/app-debug.apk CrossCourt.apk
-
-      - name: Publish permanent APK release
+      - name: Publish permanent download link (GitHub Release)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-build
+          name: "CrossCourt — poslednja verzija"
+          body: "Automatski build sa main grane. Uvek najnovija verzija na ovom stalnom linku."
+          files: app/build/outputs/apk/debug/app-debug.apk
+          make_latest: true
         env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        shell: bash
-        run: |
-          if gh release view latest-build >/dev/null 2>&1; then
-            gh release upload latest-build CrossCourt.apk --clobber
-          else
-            gh release create latest-build CrossCourt.apk \
-              --target "$GITHUB_SHA" \
-              --title "CrossCourt — poslednja verzija" \
-              --notes "Automatski napravljena poslednja verzija CrossCourt aplikacije." \
-              --latest
-          fi
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
